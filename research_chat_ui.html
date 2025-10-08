@@ -1,0 +1,1579 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Deep Research AI</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue', Arial, sans-serif;
+            background: #000;
+            color: #fff;
+            height: 100vh;
+            overflow: hidden;
+        }
+
+        .container {
+            display: flex;
+            height: 100vh;
+        }
+
+        /* Sidebar */
+        .sidebar {
+            width: 260px;
+            background: #0a0a0a;
+            border-right: 1px solid #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            padding: 20px 12px;
+        }
+
+        .new-chat-btn {
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            color: #fff;
+            border: none;
+            padding: 12px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            margin-bottom: 20px;
+            transition: all 0.3s ease;
+        }
+
+        .new-chat-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+        }
+
+        .conversations {
+            flex: 1;
+            overflow-y: auto;
+        }
+
+        .conversation-item {
+            padding: 10px 12px;
+            margin-bottom: 4px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 13px;
+            transition: background 0.2s;
+            color: #999;
+        }
+
+        .conversation-item:hover {
+            background: #1a1a1a;
+            color: #fff;
+        }
+
+        .conversation-item.active {
+            background: #1a1a1a;
+            color: #14b8a6;
+        }
+
+        /* Main Content */
+        .main-content {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            background: #000;
+            min-width: 0;
+        }
+
+        .header {
+            padding: 16px 24px;
+            border-bottom: 1px solid #1a1a1a;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+        }
+
+        .header h1 {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .header-actions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .icon-btn {
+            background: none;
+            border: 1px solid #1a1a1a;
+            color: #999;
+            padding: 8px 12px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 14px;
+            transition: all 0.2s;
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .icon-btn:hover {
+            border-color: #14b8a6;
+            color: #14b8a6;
+        }
+
+        .icon-btn.active {
+            background: rgba(20, 184, 166, 0.1);
+            border-color: #14b8a6;
+            color: #14b8a6;
+        }
+
+        #toggleExplorer {
+            display: none; /* Hidden by default, shown only when files exist */
+        }
+
+        .content-wrapper {
+            display: flex;
+            flex: 1;
+            overflow: hidden;
+        }
+
+        .chat-area {
+            flex: 1;
+            overflow-y: auto;
+            padding: 32px 24px;
+            min-width: 0;
+        }
+
+        /* File Explorer */
+        .file-explorer {
+            width: 320px;
+            background: #0a0a0a;
+            border-left: 1px solid #1a1a1a;
+            display: flex;
+            flex-direction: column;
+            transition: all 0.3s;
+        }
+
+        .file-explorer.hidden {
+            width: 0;
+            border: none;
+        }
+
+        .explorer-header {
+            padding: 16px;
+            border-bottom: 1px solid #1a1a1a;
+            font-size: 14px;
+            font-weight: 600;
+            color: #999;
+        }
+
+        .explorer-content {
+            flex: 1;
+            overflow-y: auto;
+            padding: 12px;
+        }
+
+        .folder {
+            margin-bottom: 8px;
+        }
+
+        .folder-header {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            padding: 8px;
+            cursor: pointer;
+            border-radius: 6px;
+            transition: background 0.2s;
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        .folder-header:hover {
+            background: #1a1a1a;
+        }
+
+        .folder-icon {
+            font-size: 12px;
+            transition: transform 0.2s;
+        }
+
+        .folder.expanded .folder-icon {
+            transform: rotate(90deg);
+        }
+
+        .folder-files {
+            display: none;
+            padding-left: 24px;
+            margin-top: 4px;
+        }
+
+        .folder.expanded .folder-files {
+            display: block;
+        }
+
+        .file-item {
+            padding: 6px 8px;
+            margin-bottom: 2px;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 12px;
+            color: #999;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .file-item:hover {
+            background: #1a1a1a;
+            color: #14b8a6;
+        }
+
+        .file-item.active {
+            background: rgba(20, 184, 166, 0.1);
+            color: #14b8a6;
+        }
+
+        .file-icon {
+            font-size: 10px;
+        }
+
+        /* Welcome Page */
+        .welcome-page {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            max-width: 800px;
+            width: 100%;
+            margin: 0 auto;
+        }
+
+        .welcome-section {
+            text-align: center;
+            margin-bottom: 40px;
+        }
+
+        .welcome-section h2 {
+            font-size: 32px;
+            margin-bottom: 12px;
+            background: linear-gradient(135deg, #fff, #14b8a6);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .welcome-section p {
+            color: #666;
+            font-size: 14px;
+        }
+
+        .selection-container {
+            width: 100%;
+            margin-bottom: 32px;
+        }
+
+        .selection-group {
+            margin-bottom: 32px;
+        }
+
+        .selection-label {
+            font-size: 14px;
+            font-weight: 600;
+            color: #999;
+            margin-bottom: 12px;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+            gap: 12px;
+        }
+
+        .selection-card {
+            background: #0a0a0a;
+            border: 2px solid #1a1a1a;
+            border-radius: 12px;
+            padding: 20px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            text-align: center;
+        }
+
+        .selection-card:hover {
+            border-color: #14b8a6;
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(20, 184, 166, 0.2);
+        }
+
+        .selection-card.selected {
+            background: linear-gradient(135deg, rgba(20, 184, 166, 0.1), rgba(13, 148, 136, 0.1));
+            border-color: #14b8a6;
+            box-shadow: 0 0 0 1px #14b8a6;
+        }
+
+        .card-icon {
+            font-size: 28px;
+            margin-bottom: 12px;
+        }
+
+        .card-title {
+            font-size: 15px;
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .card-desc {
+            font-size: 12px;
+            color: #666;
+        }
+
+        /* Workflow Page */
+        .workflow-page {
+            max-width: 1000px;
+            width: 100%;
+            margin: 0 auto;
+            padding-bottom: 20px;
+        }
+
+        .workflow-header {
+            margin-bottom: 32px;
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 20px;
+        }
+
+        .workflow-header-content {
+            flex: 1;
+        }
+
+        .workflow-title {
+            font-size: 24px;
+            font-weight: 600;
+            margin-bottom: 8px;
+        }
+
+        .workflow-meta {
+            display: flex;
+            gap: 16px;
+            font-size: 13px;
+            color: #666;
+            flex-wrap: wrap;
+        }
+
+        .meta-item {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .meta-label {
+            color: #999;
+        }
+
+        .meta-value {
+            color: #14b8a6;
+            font-weight: 600;
+        }
+
+        /* Pipeline Steps */
+        .pipeline {
+            margin-bottom: 32px;
+            max-width: 1000px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .pipeline-step {
+            background: #0a0a0a;
+            border: 2px solid #1a1a1a;
+            border-radius: 12px;
+            padding: 24px;
+            margin-bottom: 16px;
+            transition: all 0.3s ease;
+            width: 100%;
+        }
+
+        .pipeline-step.active {
+            border-color: #14b8a6;
+            box-shadow: 0 0 24px rgba(20, 184, 166, 0.15);
+        }
+
+        .pipeline-step.completed {
+            border-color: #0d9488;
+            opacity: 0.8;
+        }
+
+        .step-header {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            margin-bottom: 16px;
+        }
+
+        .step-title-wrapper {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .step-icon {
+            width: 32px;
+            height: 32px;
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 16px;
+        }
+
+        .pipeline-step.completed .step-icon {
+            background: #0d9488;
+        }
+
+        .step-title {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .step-status {
+            font-size: 12px;
+            padding: 4px 12px;
+            border-radius: 12px;
+            font-weight: 600;
+        }
+
+        .step-status.pending {
+            background: #1a1a1a;
+            color: #666;
+        }
+
+        .step-status.active {
+            background: rgba(20, 184, 166, 0.2);
+            color: #14b8a6;
+        }
+
+        .step-status.completed {
+            background: rgba(13, 148, 136, 0.2);
+            color: #0d9488;
+        }
+
+        .step-content {
+            color: #999;
+            font-size: 14px;
+            line-height: 1.6;
+            margin-bottom: 16px;
+        }
+
+        .step-artifacts {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-top: 12px;
+        }
+
+        .artifact-badge {
+            background: #1a1a1a;
+            border: 1px solid #2a2a2a;
+            padding: 6px 12px;
+            border-radius: 6px;
+            font-size: 12px;
+            color: #14b8a6;
+            cursor: pointer;
+            transition: all 0.2s;
+        }
+
+        .artifact-badge:hover {
+            background: #2a2a2a;
+            border-color: #14b8a6;
+        }
+
+        .step-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 16px;
+        }
+
+        .btn {
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            color: #fff;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+        }
+
+        .btn-secondary {
+            background: #1a1a1a;
+            color: #14b8a6;
+            border: 1px solid #2a2a2a;
+        }
+
+        .btn-secondary:hover {
+            background: #2a2a2a;
+            border-color: #14b8a6;
+        }
+
+        /* Query List */
+        .query-list {
+            background: #050505;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .query-item {
+            padding: 8px 0;
+            border-bottom: 1px solid #1a1a1a;
+            font-size: 13px;
+            color: #ccc;
+        }
+
+        .query-item:last-child {
+            border-bottom: none;
+        }
+
+        .query-label {
+            color: #14b8a6;
+            margin-right: 8px;
+            font-weight: 600;
+        }
+
+        /* Source List */
+        .source-list {
+            background: #050505;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            padding: 16px;
+            margin-top: 12px;
+            max-height: 200px;
+            overflow-y: auto;
+        }
+
+        .source-item {
+            padding: 8px;
+            margin-bottom: 8px;
+            border-left: 2px solid #14b8a6;
+            padding-left: 12px;
+            font-size: 12px;
+        }
+
+        .source-title {
+            color: #14b8a6;
+            font-weight: 600;
+            margin-bottom: 4px;
+        }
+
+        .source-url {
+            color: #666;
+            word-break: break-all;
+        }
+
+        /* Input Area */
+        .input-container {
+            max-width: 800px;
+            width: 100%;
+            padding: 0 24px 24px;
+            margin: 0 auto;
+        }
+
+        .options-bar {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 12px;
+        }
+
+        .option-btn {
+            background: #0a0a0a;
+            border: 1px solid #1a1a1a;
+            color: #999;
+            padding: 8px 16px;
+            border-radius: 8px;
+            font-size: 13px;
+            cursor: pointer;
+            transition: all 0.2s;
+            display: flex;
+            align-items: center;
+            gap: 6px;
+        }
+
+        .option-btn:hover {
+            border-color: #14b8a6;
+            color: #14b8a6;
+        }
+
+        .option-btn.active {
+            background: rgba(20, 184, 166, 0.1);
+            border-color: #14b8a6;
+            color: #14b8a6;
+        }
+
+        .input-modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 999;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .input-modal.active {
+            display: flex;
+        }
+
+        .input-modal-content {
+            background: #0a0a0a;
+            border: 2px solid #14b8a6;
+            border-radius: 16px;
+            max-width: 500px;
+            width: 100%;
+            padding: 24px;
+        }
+
+        .input-modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            margin-bottom: 16px;
+            color: #14b8a6;
+        }
+
+        .input-modal-field {
+            margin-bottom: 16px;
+        }
+
+        .input-modal-label {
+            display: block;
+            font-size: 13px;
+            color: #999;
+            margin-bottom: 8px;
+        }
+
+        .input-modal-input {
+            width: 100%;
+            background: #000;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            font-family: inherit;
+            padding: 10px 12px;
+            outline: none;
+        }
+
+        .input-modal-input:focus {
+            border-color: #14b8a6;
+        }
+
+        .input-modal-textarea {
+            width: 100%;
+            background: #000;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            color: #fff;
+            font-size: 14px;
+            font-family: inherit;
+            padding: 10px 12px;
+            outline: none;
+            resize: vertical;
+            min-height: 100px;
+        }
+
+        .input-modal-textarea:focus {
+            border-color: #14b8a6;
+        }
+
+        .input-modal-hint {
+            font-size: 12px;
+            color: #666;
+            margin-top: 4px;
+        }
+
+        .input-modal-actions {
+            display: flex;
+            gap: 12px;
+            margin-top: 20px;
+        }
+
+        .input-modal-btn {
+            flex: 1;
+            padding: 10px 16px;
+            border-radius: 8px;
+            font-size: 14px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.3s;
+            border: none;
+        }
+
+        .input-modal-btn.primary {
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            color: #fff;
+        }
+
+        .input-modal-btn.primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.3);
+        }
+
+        .input-modal-btn.secondary {
+            background: #1a1a1a;
+            color: #999;
+            border: 1px solid #2a2a2a;
+        }
+
+        .input-modal-btn.secondary:hover {
+            background: #2a2a2a;
+            color: #fff;
+        }
+
+        .input-wrapper {
+            position: relative;
+            background: #0a0a0a;
+            border: 2px solid #1a1a1a;
+            border-radius: 16px;
+            transition: all 0.3s ease;
+        }
+
+        .input-wrapper.enabled {
+            border-color: #14b8a6;
+        }
+
+        .input-wrapper.disabled {
+            opacity: 0.5;
+            cursor: not-allowed;
+        }
+
+        textarea {
+            width: 100%;
+            background: transparent;
+            border: none;
+            color: #fff;
+            font-size: 15px;
+            font-family: inherit;
+            padding: 16px;
+            resize: none;
+            outline: none;
+            min-height: 100px;
+        }
+
+        textarea::placeholder {
+            color: #444;
+        }
+
+        textarea:disabled {
+            cursor: not-allowed;
+        }
+
+        .send-btn {
+            position: absolute;
+            right: 16px;
+            bottom: 16px;
+            background: linear-gradient(135deg, #14b8a6, #0d9488);
+            color: #fff;
+            border: none;
+            width: 36px;
+            height: 36px;
+            border-radius: 8px;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: all 0.3s ease;
+            font-size: 18px;
+        }
+
+        .send-btn:hover:not(:disabled) {
+            transform: scale(1.1);
+            box-shadow: 0 4px 12px rgba(20, 184, 166, 0.4);
+        }
+
+        .send-btn:disabled {
+            opacity: 0.3;
+            cursor: not-allowed;
+        }
+
+        .selection-hint {
+            text-align: center;
+            color: #666;
+            font-size: 13px;
+            margin-top: 12px;
+        }
+
+        .selection-hint.hidden {
+            display: none;
+        }
+
+        /* Modal */
+        .modal {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: rgba(0, 0, 0, 0.8);
+            z-index: 1000;
+            align-items: center;
+            justify-content: center;
+            padding: 20px;
+        }
+
+        .modal.active {
+            display: flex;
+        }
+
+        .modal-content {
+            background: #0a0a0a;
+            border: 2px solid #14b8a6;
+            border-radius: 16px;
+            max-width: 800px;
+            width: 100%;
+            max-height: 90vh;
+            display: flex;
+            flex-direction: column;
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 24px;
+            border-bottom: 1px solid #1a1a1a;
+        }
+
+        .modal-title {
+            font-size: 18px;
+            font-weight: 600;
+            color: #14b8a6;
+        }
+
+        .modal-close {
+            background: none;
+            border: none;
+            color: #999;
+            font-size: 24px;
+            cursor: pointer;
+            padding: 0;
+            width: 32px;
+            height: 32px;
+        }
+
+        .modal-close:hover {
+            color: #14b8a6;
+        }
+
+        .modal-body {
+            padding: 24px;
+            overflow-y: auto;
+            flex: 1;
+        }
+
+        .json-view {
+            background: #000;
+            border: 1px solid #1a1a1a;
+            border-radius: 8px;
+            padding: 16px;
+            font-family: 'Courier New', monospace;
+            font-size: 12px;
+            overflow-x: auto;
+            white-space: pre-wrap;
+            word-break: break-word;
+            color: #14b8a6;
+        }
+
+        .md-view {
+            color: #ccc;
+            font-size: 14px;
+            line-height: 1.6;
+        }
+
+        .md-view h1, .md-view h2, .md-view h3 {
+            color: #14b8a6;
+            margin-top: 20px;
+            margin-bottom: 12px;
+        }
+
+        .md-view p {
+            margin-bottom: 12px;
+        }
+
+        .hidden {
+            display: none;
+        }
+
+        /* Scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+            height: 6px;
+        }
+
+        ::-webkit-scrollbar-track {
+            background: #0a0a0a;
+        }
+
+        ::-webkit-scrollbar-thumb {
+            background: #1a1a1a;
+            border-radius: 3px;
+        }
+
+        ::-webkit-scrollbar-thumb:hover {
+            background: #14b8a6;
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <!-- Sidebar -->
+        <div class="sidebar">
+            <button class="new-chat-btn" onclick="showWelcomePage()">+ New Research</button>
+            <div class="conversations">
+                <div class="conversation-item" onclick="showWorkflowPage('chat_001')">US Tariff Agriculture Analysis</div>
+                <div class="conversation-item" onclick="showWorkflowPage('chat_002')">Defense Budget SWOT 2024</div>
+                <div class="conversation-item">Cybersecurity Threat Assessment</div>
+                <div class="conversation-item">Financial PESTLE - Banking</div>
+                <div class="conversation-item">Supply Chain Risk Analysis</div>
+            </div>
+        </div>
+
+        <!-- Main Content -->
+        <div class="main-content">
+            <div class="header">
+                <h1>Deep Research AI</h1>
+            </div>
+
+            <div class="content-wrapper">
+                <div class="chat-area" id="chatArea">
+                    <!-- Welcome Page -->
+                    <div class="welcome-page" id="welcomePage">
+                        <div class="welcome-section">
+                            <h2>Strategic Research & Analysis</h2>
+                            <p>Select your domain and analysis framework to begin your deep research session</p>
+                        </div>
+
+                        <div class="selection-container">
+                            <!-- Domain Selection -->
+                            <div class="selection-group">
+                                <div class="selection-label">Select Domain</div>
+                                <div class="cards-grid" id="domainCards">
+                                    <div class="selection-card" data-domain="finance">
+                                        <div class="card-icon">💼</div>
+                                        <div class="card-title">Finance</div>
+                                        <div class="card-desc">Markets & Economics</div>
+                                    </div>
+                                    <div class="selection-card" data-domain="defence">
+                                        <div class="card-icon">🛡️</div>
+                                        <div class="card-title">Defence</div>
+                                        <div class="card-desc">Security & Strategy</div>
+                                    </div>
+                                    <div class="selection-card" data-domain="cybersecurity">
+                                        <div class="card-icon">🔒</div>
+                                        <div class="card-title">Cybersecurity</div>
+                                        <div class="card-desc">Threats & Protection</div>
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Framework Selection -->
+                            <div class="selection-group">
+                                <div class="selection-label">Select Analysis Framework</div>
+                                <div class="cards-grid" id="frameworkCards">
+                                    <div class="selection-card" data-framework="swot">
+                                        <div class="card-icon">📊</div>
+                                        <div class="card-title">SWOT</div>
+                                        <div class="card-desc">Strengths, Weaknesses, Opportunities, Threats</div>
+                                    </div>
+                                    <div class="selection-card" data-framework="pestle">
+                                        <div class="card-icon">🌐</div>
+                                        <div class="card-title">PESTLE</div>
+                                        <div class="card-desc">Political, Economic, Social, Tech, Legal, Environmental</div>
+                                    </div>
+                                    <div class="selection-card" data-framework="porters">
+                                        <div class="card-icon">⚡</div>
+                                        <div class="card-title">Porter's Five Forces</div>
+                                        <div class="card-desc">Competitive Analysis</div>
+                                    </div>
+                                    <div class="selection-card" data-framework="vrio">
+                                        <div class="card-icon">💎</div>
+                                        <div class="card-title">VRIO</div>
+                                        <div class="card-desc">Value, Rarity, Imitability, Organization</div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Workflow Page -->
+                    <div class="workflow-page hidden" id="workflowPage">
+                        <div class="workflow-header">
+                            <div class="workflow-header-content">
+                                <div class="workflow-title">US Tariff Agriculture Analysis</div>
+                                <div class="workflow-meta">
+                                    <div class="meta-item">
+                                        <span class="meta-label">Domain:</span>
+                                        <span class="meta-value">Finance</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Framework:</span>
+                                        <span class="meta-value">SWOT</span>
+                                    </div>
+                                    <div class="meta-item">
+                                        <span class="meta-label">Job ID:</span>
+                                        <span class="meta-value">job_20251008_095836_e02805a6</span>
+                                    </div>
+                                </div>
+                            </div>
+                            <button class="icon-btn" id="toggleExplorer" onclick="toggleFileExplorer()">📁 Files</button>
+                        </div>
+
+                        <div class="pipeline" id="pipeline"></div>
+                    </div>
+                </div>
+
+                <!-- File Explorer -->
+                <div class="file-explorer hidden" id="fileExplorer">
+                    <div class="explorer-header">Artifacts</div>
+                    <div class="explorer-content" id="explorerContent"></div>
+                </div>
+            </div>
+
+            <!-- Input Area (shown on welcome page) -->
+            <div class="input-container" id="inputContainer">
+                <div class="options-bar">
+                    <button class="option-btn" onclick="document.getElementById('fileInput').click()">
+                        📎 Attach Local Files
+                    </button>
+                    <button class="option-btn" id="domainFilterBtn">
+                        🌐 Include Specific Domains
+                    </button>
+                    <button class="option-btn" id="dateRangeBtn">
+                        📅 Select Date Range
+                    </button>
+                    <input type="file" id="fileInput" multiple style="display: none;" onchange="handleFileUpload(event)">
+                </div>
+
+                <div class="input-wrapper disabled" id="inputWrapper">
+                    <textarea 
+                        id="promptInput" 
+                        placeholder="Select domain and framework to begin..." 
+                        disabled
+                    ></textarea>
+                    <button class="send-btn" id="sendBtn" disabled>➤</button>
+                </div>
+                <div class="selection-hint" id="selectionHint">Please select both a domain and an analysis framework to continue</div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Modal for viewing artifacts -->
+    <div class="modal" id="artifactModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <div class="modal-title" id="modalTitle">Artifact Viewer</div>
+                <button class="modal-close" onclick="closeModal()">×</button>
+            </div>
+            <div class="modal-body" id="modalBody"></div>
+        </div>
+    </div>
+
+    <!-- Input Modal for Domain Filtering -->
+    <div class="input-modal" id="domainModal">
+        <div class="input-modal-content">
+            <div class="input-modal-title">Include Specific Domains</div>
+            <div class="input-modal-field">
+                <label class="input-modal-label">Enter domains or URLs (one per line)</label>
+                <textarea class="input-modal-textarea" id="domainInput" placeholder="sec.gov&#10;imf.org&#10;https://example.com/specific-page"></textarea>
+                <div class="input-modal-hint">You can enter domain names or full URLs</div>
+            </div>
+            <div class="input-modal-actions">
+                <button class="input-modal-btn secondary" onclick="closeDomainModal()">Cancel</button>
+                <button class="input-modal-btn primary" onclick="saveDomains()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Input Modal for Date Range -->
+    <div class="input-modal" id="dateModal">
+        <div class="input-modal-content">
+            <div class="input-modal-title">Select Date Range</div>
+            <div class="input-modal-field">
+                <label class="input-modal-label">Start Date</label>
+                <input type="date" class="input-modal-input" id="startDateInput" />
+            </div>
+            <div class="input-modal-field">
+                <label class="input-modal-label">End Date</label>
+                <input type="date" class="input-modal-input" id="endDateInput" />
+            </div>
+            <div class="input-modal-hint">Leave empty for no date restrictions</div>
+            <div class="input-modal-actions">
+                <button class="input-modal-btn secondary" onclick="closeDateModal()">Cancel</button>
+                <button class="input-modal-btn primary" onclick="saveDateRange()">Save</button>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        // Real data from provided JSON files
+        const planData = {"schema_version":"1.0.0","nodes":[{"id":"plan","kind":"plan","title":"Generate framework-aligned plan","depends_on":[],"metadata":{"domain":"finance","framework":"swot","generated_by":"llm","planner_prompt":{"name":"planner-swot","label":"production","version":null,"source":"langfuse"}}},{"id":"search","kind":"search","title":"Execute research queries","depends_on":["plan"],"metadata":{"aspects":["strengths","weaknesses","opportunities","threats"],"include_domains":["sec.gov","imf.org"],"exclude_domains":[],"start_date":"2023-01-01","seed_generation":"llm"}},{"id":"ingest","kind":"ingest","title":"Process and chunk documents","depends_on":["search"],"metadata":{}},{"id":"retrieve","kind":"retrieve","title":"Hybrid retrieval","depends_on":["ingest"],"metadata":{}},{"id":"strategy","kind":"strategy","title":"Synthesize insights","depends_on":["retrieve"],"metadata":{}},{"id":"report","kind":"report","title":"Generate report","depends_on":["strategy"],"metadata":{}}]};
+
+        const queriesData = {"seed_queries":[{"id":"q1","query":"US tariffs farming sector financial resilience","aspect":"strengths","results":6,"pass":1},{"id":"q2","query":"domestic farming sector tariff benefits","aspect":"strengths","results":6,"pass":1},{"id":"q3","query":"US tariffs farming sector financial losses","aspect":"weaknesses","results":5,"pass":1},{"id":"q4","query":"farming sector export decline US tariffs","aspect":"weaknesses","results":5,"pass":1},{"id":"q5","query":"US agriculture tariff-related debt","aspect":"weaknesses","results":6,"pass":1},{"id":"q6","query":"new markets US agriculture tariffs","aspect":"opportunities","results":4,"pass":1},{"id":"q7","query":"domestic demand growth US farming sector tariffs","aspect":"opportunities","results":1,"pass":1},{"id":"q8","query":"investment opportunities US agriculture tariffs","aspect":"opportunities","results":4,"pass":1},{"id":"q9","query":"retaliatory tariffs impact US agriculture finance","aspect":"threats","results":5,"pass":1},{"id":"q10","query":"global trade disruption US farming sector","aspect":"threats","results":3,"pass":1},{"id":"q11","query":"supply chain vulnerabilities US agriculture tariffs","aspect":"threats","results":4,"pass":1}],"refined_queries":[],"passes":[{"pass":1,"queries":11,"sources_found":49,"coverage":{"strengths":12,"weaknesses":16,"opportunities":9,"threats":12}}],"generation_method":"llm"};
+
+        const rawSourcesData = [{"id":"src_001","url":"https://finance.yahoo.com/news/trumps-tariffs-just-blew-farm-234114948.html","title":"Trump's Tariffs Just Blew Up the Farm Economy","publisher":"finance.yahoo.com","query":{"text":"US tariffs farming sector financial resilience","aspect":"strengths"}},{"id":"src_016","url":"https://www.independent.co.uk/news/world/americas/us-politics/trump-farm-bailout-china-tariffs-b2841090.html","title":"Trump to unveil farm bailout","publisher":"www.independent.co.uk","query":{"text":"US tariffs farming sector financial losses","aspect":"weaknesses"}},{"id":"src_018","url":"https://investigatemidwest.org/2025/08/25/tariff-escalations-trigger-another-decline-in-us-farm-exports-to-china/","title":"Tariff escalations trigger another decline","publisher":"investigatemidwest.org","query":{"text":"farming sector export decline US tariffs","aspect":"weaknesses"}}];
+
+        const resultsPreview = {"total_passages":30,"top_results":[{"chunk_id":"23","title":"Trump farm bailout article","text":"During Trump's first term, China responded to his trade aggressions by imposing steep import taxes on U.S. products like whiskey, cranberries, pork and soybeans...","score":0.679,"aspect":"weaknesses"},{"chunk_id":"15","title":"Economic support announcement","text":"President Donald Trump is expected to unveil another round of economic support for American farmers imminently...","score":0.528,"aspect":"weaknesses"}]};
+
+        let selectedDomain = null;
+        let selectedFramework = null;
+        let attachedFiles = [];
+        let domainFilters = [];
+        let dateRange = { start: null, end: null };
+        let explorerVisible = false;
+        let currentChatId = 'chat_001'; // Track current chat for file explorer
+
+        // Chat-specific file structures
+        const chatFileStructures = {
+            'chat_001': { // US Tariff Agriculture Analysis
+                "research": {
+                    "queries.json": queriesData,
+                    "raw_sources.json": rawSourcesData,
+                    "coverage.json": {"unique_domains":28,"aspect_distribution":{"strengths":{"sources":12,"coverage":0.93},"weaknesses":{"sources":16,"coverage":0.85},"opportunities":{"sources":9,"coverage":0.67},"threats":{"sources":12,"coverage":0.89}}}
+                },
+                "retrieval": {
+                    "results.json": resultsPreview
+                },
+                "strategy": {
+                    "findings.md": "# Strategic Findings\n\n## Cross-Dimension Analysis\n\n### Strengths-Opportunities Linkage\nThe robust enforcement mechanisms create opportunities for compliant firms...\n\n### Weaknesses-Threats Interaction\nSupply chain vulnerabilities are amplified by secondary sanctions risks..."
+                },
+                "root": {
+                    "plan.json": planData,
+                    "plan_explain.md": "# Research Plan\n\nObjective: Assess US tariff impact on agriculture using SWOT framework\n\n## Query Strategy\n- 11 aspect-aligned queries\n- Coverage across all SWOT dimensions"
+                }
+            },
+            'chat_002': { // Defense Budget SWOT 2024
+                "research": {
+                    "queries.json": {"seed_queries": []},
+                    "coverage.json": {"unique_domains": 15}
+                },
+                "root": {
+                    "plan.json": {"schema_version": "1.0.0"},
+                    "plan_explain.md": "# Defense Budget Analysis 2024"
+                }
+            }
+        };
+
+        const fileStructure = chatFileStructures[currentChatId] || {};
+
+        function renderPipeline() {
+            const pipeline = document.getElementById('pipeline');
+            
+            const steps = [
+                {
+                    id: 1,
+                    icon: "📋",
+                    title: "Planning & Query Generation",
+                    status: "completed",
+                    content: `Generated framework-aligned research plan with ${queriesData.seed_queries.length} queries covering ${Object.keys(queriesData.passes[0].coverage).join(', ')} dimensions.`,
+                    artifacts: ["plan.json", "plan_explain.md"],
+                    queries: queriesData.seed_queries.slice(0, 5)
+                },
+                {
+                    id: 2,
+                    icon: "🔍",
+                    title: "Research & Source Collection",
+                    status: "completed",
+                    content: `Executed ${queriesData.seed_queries.length} queries via Tavily API. Retrieved ${queriesData.passes[0].sources_found} sources with coverage across all SWOT dimensions.`,
+                    artifacts: ["queries.json", "raw_sources.json", "coverage.json"],
+                    sources: rawSourcesData.slice(0, 3)
+                },
+                {
+                    id: 3,
+                    icon: "⚙️",
+                    title: "Data Ingestion & Vectorization",
+                    status: "completed",
+                    content: "Normalized documents, chunked into segments, computed embeddings, and updated Chroma vector database.",
+                    artifacts: ["chunks.json"]
+                },
+                {
+                    id: 4,
+                    icon: "🎯",
+                    title: "Hybrid Retrieval & Synthesis",
+                    status: "completed",
+                    content: `Performed hybrid retrieval (BM25 + vector similarity). Retrieved ${resultsPreview.total_passages} relevant passages ranked by relevance score.`,
+                    artifacts: ["results.json", "brief.md"]
+                },
+                {
+                    id: 5,
+                    icon: "🧠",
+                    title: "Strategic Analysis",
+                    status: "active",
+                    content: "Strategy agent performing cross-dimension reasoning with explicit rationale per claim...",
+                    artifacts: ["findings.md"],
+                    actions: true
+                },
+                {
+                    id: 6,
+                    icon: "📊",
+                    title: "Final Report Generation",
+                    status: "pending",
+                    content: "Generate comprehensive report with Key Findings, Causal Analysis, and Implications. All claims will include citations.",
+                    artifacts: ["report.md", "contributions.json"]
+                }
+            ];
+
+            pipeline.innerHTML = steps.map(step => `
+                <div class="pipeline-step ${step.status}">
+                    <div class="step-header">
+                        <div class="step-title-wrapper">
+                            <div class="step-icon">${step.icon}</div>
+                            <div class="step-title">${step.id}. ${step.title}</div>
+                        </div>
+                        <span class="step-status ${step.status}">${step.status.charAt(0).toUpperCase() + step.status.slice(1)}</span>
+                    </div>
+                    <div class="step-content">${step.content}</div>
+                    ${step.queries ? `
+                        <div class="query-list">
+                            ${step.queries.map(q => `
+                                <div class="query-item">
+                                    <span class="query-label">${q.aspect}:</span> "${q.query}"
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                    ${step.sources ? `
+                        <div class="source-list">
+                            ${step.sources.map(s => `
+                                <div class="source-item">
+                                    <div class="source-title">${s.title}</div>
+                                    <div class="source-url">${s.url}</div>
+                                </div>
+                            `).join('')}
+                        </div>
+                    ` : ''}
+                    <div class="step-artifacts">
+                        ${step.artifacts.map(a => `
+                            <div class="artifact-badge" onclick="showArtifact('${a}')">${a.endsWith('.json') ? '📄' : '📝'} ${a}</div>
+                        `).join('')}
+                    </div>
+                    ${step.actions ? `
+                        <div class="step-actions">
+                            <button class="btn btn-primary">Approve</button>
+                            <button class="btn btn-secondary">Request Revisions</button>
+                        </div>
+                    ` : ''}
+                </div>
+            `).join('');
+        }
+
+        function renderFileExplorer() {
+            const explorerContent = document.getElementById('explorerContent');
+            const currentFiles = chatFileStructures[currentChatId] || {};
+            
+            const folders = [
+                { name: 'root', files: Object.keys(currentFiles.root || {}) },
+                { name: 'research', files: Object.keys(currentFiles.research || {}) },
+                { name: 'retrieval', files: Object.keys(currentFiles.retrieval || {}) },
+                { name: 'strategy', files: Object.keys(currentFiles.strategy || {}) }
+            ];
+
+            explorerContent.innerHTML = folders.map(folder => `
+                <div class="folder ${folder.files.length > 0 ? '' : 'hidden'}">
+                    <div class="folder-header" onclick="toggleFolder(this)">
+                        <span class="folder-icon">▶</span>
+                        <span>${folder.name}/</span>
+                    </div>
+                    <div class="folder-files">
+                        ${folder.files.map(file => `
+                            <div class="file-item" onclick="showArtifact('${file}')">
+                                <span class="file-icon">${file.endsWith('.json') ? '📄' : '📝'}</span>
+                                <span>${file}</span>
+                            </div>
+                        `).join('')}
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        function toggleFolder(header) {
+            header.parentElement.classList.toggle('expanded');
+        }
+
+        function toggleFileExplorer() {
+            const explorer = document.getElementById('fileExplorer');
+            const btn = document.getElementById('toggleExplorer');
+            explorerVisible = !explorerVisible;
+            
+            if (explorerVisible) {
+                explorer.classList.remove('hidden');
+                btn.classList.add('active');
+            } else {
+                explorer.classList.add('hidden');
+                btn.classList.remove('active');
+            }
+        }
+
+        function showArtifact(filename) {
+            const modalBody = document.getElementById('modalBody');
+            const modalTitle = document.getElementById('modalTitle');
+            modalTitle.textContent = filename;
+
+            const currentFiles = chatFileStructures[currentChatId] || {};
+            let data = null;
+            for (let folder in currentFiles) {
+                if (currentFiles[folder][filename]) {
+                    data = currentFiles[folder][filename];
+                    break;
+                }
+            }
+
+            if (!data) {
+                modalBody.innerHTML = '<div class="json-view">File not found</div>';
+            } else if (filename.endsWith('.json')) {
+                modalBody.innerHTML = `<div class="json-view">${JSON.stringify(data, null, 2)}</div>`;
+            } else {
+                modalBody.innerHTML = `<div class="md-view">${data.replace(/\n/g, '<br>').replace(/##/g, '<h3>').replace(/###/g, '<h4>')}</div>`;
+            }
+            
+            document.getElementById('artifactModal').classList.add('active');
+        }
+
+        function closeModal() {
+            document.getElementById('artifactModal').classList.remove('active');
+        }
+
+        function closeDomainModal() {
+            document.getElementById('domainModal').classList.remove('active');
+        }
+
+        function closeDateModal() {
+            document.getElementById('dateModal').classList.remove('active');
+        }
+
+        function saveDomains() {
+            const input = document.getElementById('domainInput').value;
+            const domains = input.split('\n').filter(line => line.trim() !== '');
+            domainFilters = domains;
+            
+            const btn = document.getElementById('domainFilterBtn');
+            if (domains.length > 0) {
+                btn.classList.add('active');
+                btn.textContent = `📋 Domains (${domains.length})`;
+            } else {
+                btn.classList.remove('active');
+                btn.textContent = '📋 Include specific domains';
+            }
+            
+            closeDomainModal();
+        }
+
+        function saveDateRange() {
+            const startDate = document.getElementById('startDateInput').value;
+            const endDate = document.getElementById('endDateInput').value;
+            
+            dateRange = { start: startDate, end: endDate };
+            
+            const btn = document.getElementById('dateRangeBtn');
+            if (startDate || endDate) {
+                btn.classList.add('active');
+                if (startDate && endDate) {
+                    btn.textContent = `📅 ${startDate} to ${endDate}`;
+                } else if (startDate) {
+                    btn.textContent = `📅 From ${startDate}`;
+                } else {
+                    btn.textContent = `📅 Until ${endDate}`;
+                }
+            } else {
+                btn.classList.remove('active');
+                btn.textContent = '📅 Select date range';
+            }
+            
+            closeDateModal();
+        }
+
+        function showWelcomePage() {
+            document.getElementById('welcomePage').classList.remove('hidden');
+            document.getElementById('workflowPage').classList.add('hidden');
+            document.getElementById('inputContainer').classList.remove('hidden');
+            document.querySelectorAll('.conversation-item').forEach(item => item.classList.remove('active'));
+            
+            // Reset input wrapper for selection mode
+            const inputWrapper = document.getElementById('inputWrapper');
+            const promptInput = document.getElementById('promptInput');
+            const selectionHint = document.getElementById('selectionHint');
+            const sendBtn = document.getElementById('sendBtn');
+            
+            inputWrapper.classList.add('disabled');
+            inputWrapper.classList.remove('enabled');
+            promptInput.disabled = true;
+            promptInput.placeholder = 'Select domain and framework to begin...';
+            sendBtn.disabled = true;
+            selectionHint.classList.remove('hidden');
+            
+            // Hide file explorer on welcome page
+            const explorer = document.getElementById('fileExplorer');
+            explorer.classList.add('hidden');
+            explorerVisible = false;
+        }
+
+        function showWorkflowPage(chatId = 'chat_001') {
+            currentChatId = chatId; // Set to the selected chat
+            document.getElementById('welcomePage').classList.add('hidden');
+            document.getElementById('workflowPage').classList.remove('hidden');
+            document.getElementById('inputContainer').classList.remove('hidden'); // Keep input visible
+            document.querySelectorAll('.conversation-item').forEach(item => item.classList.remove('active'));
+            
+            // Update input wrapper for workflow mode
+            const inputWrapper = document.getElementById('inputWrapper');
+            const promptInput = document.getElementById('promptInput');
+            const selectionHint = document.getElementById('selectionHint');
+            const sendBtn = document.getElementById('sendBtn');
+            
+            inputWrapper.classList.remove('disabled');
+            inputWrapper.classList.add('enabled');
+            promptInput.disabled = false;
+            promptInput.placeholder = 'Ask follow-up questions or request modifications...';
+            sendBtn.disabled = false;
+            selectionHint.classList.add('hidden');
+            
+            // Find and activate the clicked conversation item
+            document.querySelectorAll('.conversation-item').forEach(item => {
+                if (item.getAttribute('onclick') && item.getAttribute('onclick').includes(chatId)) {
+                    item.classList.add('active');
+                }
+            });
+            
+            renderPipeline();
+            renderFileExplorer();
+            
+            // Show the Files button only if there are files for this chat
+            const currentFiles = chatFileStructures[currentChatId] || {};
+            const hasFiles = Object.keys(currentFiles).some(folder => 
+                currentFiles[folder] && Object.keys(currentFiles[folder]).length > 0
+            );
+            const filesBtn = document.getElementById('toggleExplorer');
+            if (filesBtn) {
+                filesBtn.style.display = hasFiles ? 'inline-flex' : 'none';
+            }
+            
+            // Reset file explorer visibility
+            const explorer = document.getElementById('fileExplorer');
+            explorer.classList.add('hidden');
+            explorerVisible = false;
+            if (filesBtn) {
+                filesBtn.classList.remove('active');
+            }
+        }
+
+        function handleFileUpload(event) {
+            const files = Array.from(event.target.files);
+            attachedFiles = attachedFiles.concat(files.map(f => f.name));
+            alert(`Attached ${files.length} file(s): ${files.map(f => f.name).join(', ')}`);
+        }
+
+        document.getElementById('domainFilterBtn').addEventListener('click', function() {
+            document.getElementById('domainModal').classList.add('active');
+        });
+
+        document.getElementById('dateRangeBtn').addEventListener('click', function() {
+            document.getElementById('dateModal').classList.add('active');
+        });
+
+        function checkSelections() {
+            const inputWrapper = document.getElementById('inputWrapper');
+            const promptInput = document.getElementById('promptInput');
+            const sendBtn = document.getElementById('sendBtn');
+            const selectionHint = document.getElementById('selectionHint');
+
+            if (selectedDomain && selectedFramework) {
+                inputWrapper.classList.remove('disabled');
+                inputWrapper.classList.add('enabled');
+                promptInput.disabled = false;
+                sendBtn.disabled = false;
+                promptInput.placeholder = `Enter your ${selectedDomain} research prompt using ${selectedFramework} framework...`;
+                selectionHint.classList.add('hidden');
+            } else {
+                inputWrapper.classList.add('disabled');
+                inputWrapper.classList.remove('enabled');
+                promptInput.disabled = true;
+                sendBtn.disabled = true;
+                promptInput.placeholder = 'Select domain and framework to begin...';
+                selectionHint.classList.remove('hidden');
+            }
+        }
+
+        document.querySelectorAll('[data-domain]').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('[data-domain]').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedDomain = card.dataset.domain;
+                checkSelections();
+            });
+        });
+
+        document.querySelectorAll('[data-framework]').forEach(card => {
+            card.addEventListener('click', () => {
+                document.querySelectorAll('[data-framework]').forEach(c => c.classList.remove('selected'));
+                card.classList.add('selected');
+                selectedFramework = card.dataset.framework;
+                checkSelections();
+            });
+        });
+
+        document.getElementById('sendBtn').addEventListener('click', () => {
+            const promptInput = document.getElementById('promptInput');
+            if (!document.getElementById('sendBtn').disabled && promptInput.value.trim()) {
+                setTimeout(() => showWorkflowPage('chat_001'), 500);
+            }
+        });
+
+        document.getElementById('promptInput').addEventListener('keypress', (e) => {
+            if (e.key === 'Enter' && !e.shiftKey && !document.getElementById('promptInput').disabled) {
+                e.preventDefault();
+                document.getElementById('sendBtn').click();
+            }
+        });
+
+        document.getElementById('artifactModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('artifactModal')) {
+                closeModal();
+            }
+        });
+
+        document.getElementById('domainModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('domainModal')) {
+                closeDomainModal();
+            }
+        });
+
+        document.getElementById('dateModal').addEventListener('click', (e) => {
+            if (e.target === document.getElementById('dateModal')) {
+                closeDateModal();
+            }
+        });
+    </script>
+</body>
+</html>
