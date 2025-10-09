@@ -1080,12 +1080,12 @@
                 <div class="input-wrapper disabled" id="inputWrapper">
                     <textarea 
                         id="promptInput" 
-                        placeholder="Select domain and framework to begin..." 
+                        placeholder="Select at least one domain and framework to begin..." 
                         disabled
                     ></textarea>
                     <button class="send-btn" id="sendBtn" disabled>➤</button>
                 </div>
-                <div class="selection-hint" id="selectionHint">Please select both a domain and an analysis framework to continue</div>
+                <div class="selection-hint" id="selectionHint">Please select at least one domain and an analysis framework to continue</div>
             </div>
         </div>
     </div>
@@ -1147,7 +1147,7 @@
 
         const resultsPreview = {"total_passages":30,"top_results":[{"chunk_id":"23","title":"Trump farm bailout article","text":"During Trump's first term, China responded to his trade aggressions by imposing steep import taxes on U.S. products like whiskey, cranberries, pork and soybeans...","score":0.679,"aspect":"weaknesses"},{"chunk_id":"15","title":"Economic support announcement","text":"President Donald Trump is expected to unveil another round of economic support for American farmers imminently...","score":0.528,"aspect":"weaknesses"}]};
 
-        let selectedDomain = null;
+        let selectedDomains = []; // Changed from selectedDomain to selectedDomains array
         let selectedFramework = null;
         let attachedFiles = [];
         let domainFilters = [];
@@ -1415,6 +1415,14 @@
         }
 
         function showWelcomePage() {
+            // Reset selections
+            selectedDomains = [];
+            selectedFramework = null;
+            
+            // Reset UI
+            document.querySelectorAll('[data-domain]').forEach(c => c.classList.remove('selected'));
+            document.querySelectorAll('[data-framework]').forEach(c => c.classList.remove('selected'));
+            
             document.getElementById('welcomePage').classList.remove('hidden');
             document.getElementById('workflowPage').classList.add('hidden');
             document.getElementById('inputContainer').classList.remove('hidden');
@@ -1429,7 +1437,7 @@
             inputWrapper.classList.add('disabled');
             inputWrapper.classList.remove('enabled');
             promptInput.disabled = true;
-            promptInput.placeholder = 'Select domain and framework to begin...';
+            promptInput.placeholder = 'Select at least one domain and framework to begin...';
             sendBtn.disabled = true;
             selectionHint.classList.remove('hidden');
             
@@ -1508,28 +1516,41 @@
             const sendBtn = document.getElementById('sendBtn');
             const selectionHint = document.getElementById('selectionHint');
 
-            if (selectedDomain && selectedFramework) {
+            if (selectedDomains.length > 0 && selectedFramework) {
                 inputWrapper.classList.remove('disabled');
                 inputWrapper.classList.add('enabled');
                 promptInput.disabled = false;
                 sendBtn.disabled = false;
-                promptInput.placeholder = `Enter your ${selectedDomain} research prompt using ${selectedFramework} framework...`;
+                const domainText = selectedDomains.length === 1 
+                    ? selectedDomains[0] 
+                    : `${selectedDomains.length} domains`;
+                promptInput.placeholder = `Enter your ${domainText} research prompt using ${selectedFramework} framework...`;
                 selectionHint.classList.add('hidden');
             } else {
                 inputWrapper.classList.add('disabled');
                 inputWrapper.classList.remove('enabled');
                 promptInput.disabled = true;
                 sendBtn.disabled = true;
-                promptInput.placeholder = 'Select domain and framework to begin...';
+                promptInput.placeholder = 'Select at least one domain and framework to begin...';
                 selectionHint.classList.remove('hidden');
             }
         }
 
         document.querySelectorAll('[data-domain]').forEach(card => {
             card.addEventListener('click', () => {
-                document.querySelectorAll('[data-domain]').forEach(c => c.classList.remove('selected'));
-                card.classList.add('selected');
-                selectedDomain = card.dataset.domain;
+                const domain = card.dataset.domain;
+                const index = selectedDomains.indexOf(domain);
+                
+                if (index > -1) {
+                    // Domain already selected, remove it
+                    selectedDomains.splice(index, 1);
+                    card.classList.remove('selected');
+                } else {
+                    // Add domain to selection
+                    selectedDomains.push(domain);
+                    card.classList.add('selected');
+                }
+                
                 checkSelections();
             });
         });

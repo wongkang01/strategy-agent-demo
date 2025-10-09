@@ -1,0 +1,17 @@
+{
+  "unique_domains": 45,
+  "total_sources": 49,
+  "thresholds": {
+    "min_unique_domains": 5,
+    "min_sources_per_aspect": 3
+  },
+  "gaps_identified": [],
+  "recommendations": [],
+  "is_sufficient": true,
+  "per_aspect_coverage": {
+    "strengths": 12,
+    "weaknesses": 16,
+    "opportunities": 9,
+    "threats": 12
+  }
+}

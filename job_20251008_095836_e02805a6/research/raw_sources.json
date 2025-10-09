@@ -1,0 +1,828 @@
+[
+  {
+    "id": "src_local_001",
+    "url": "file:///Users/WongKang/Documents/AIIP/aiip-6-strategy-agent/apps/strategy-agent/aiip6/strategy_agent/data/2025.HTSTariffs.pdf",
+    "title": "2025.HTSTariffs.pdf",
+    "publisher": "local",
+    "domain": "local",
+    "published_at": null,
+    "query": {
+      "text": "user_provided",
+      "aspect": null,
+      "pass": 0,
+      "source": "local"
+    },
+    "saved_path": "ingestion/documents/local_000_2025.HTSTariffs.pdf",
+    "hash": "6ca18ce420efd0b3",
+    "bytes": 1125433
+  },
+  {
+    "id": "src_001",
+    "url": "https://finance.yahoo.com/news/trumps-tariffs-just-blew-farm-234114948.html",
+    "title": "Trump's Tariffs Just Blew Up the Farm Economy",
+    "publisher": "finance.yahoo.com",
+    "domain": "finance.yahoo.com",
+    "published_at": null,
+    "query": {
+      "text": "US tariffs farming sector financial resilience",
+      "aspect": "strengths",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_000_finance.yahoo.com_news_trumps-tariffs-just-blew-farm-234114948.html.md",
+    "bytes": 59508
+  },
+  {
+    "id": "src_002",
+    "url": "https://www.edengreen.com/blog-collection/tariff-impact-agriculture-industry",
+    "title": "The Impact of Tariffs on the U.S. Agriculture Industry",
+    "publisher": "www.edengreen.com",
+    "domain": "www.edengreen.com",
+    "published_at": null,
+    "query": {
+      "text": "US tariffs farming sector financial resilience",
+      "aspect": "strengths",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_001_edengreen.com_blog-collection_tariff-impact-agriculture-industry.md",
+    "bytes": 17614
+  },
+  {
+    "id": "src_003",
+    "url": "https://www.mnp.ca/en/insights/directory/how-agriculture-sector-can-best-prepare-tariffs-market-uncertainty",
+    "title": "How the agriculture sector can best prepare for tariffs and ...",
+    "publisher": "www.mnp.ca",
+    "domain": "www.mnp.ca",
+    "published_at": null,
+    "query": {
+      "text": "US tariffs farming sector financial resilience",
+      "aspect": "strengths",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_002_mnp.ca_en_insights_directory_how-agriculture-sector-can-best-prepare-tariffs-market-uncertainty.md",
+    "bytes": 16690
+  },
+  {
+    "id": "src_004",
+    "url": "https://ccf.us/ag-industry-tariffs/",
+    "title": "Proactive Approach to Tariffs on the Ag Industry",
+    "publisher": "ccf.us",
+    "domain": "ccf.us",
+    "published_at": null,
+    "query": {
+      "text": "US tariffs farming sector financial resilience",
+      "aspect": "strengths",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_003_ccf.us_ag-industry-tariffs.md",
+    "bytes": 28146
+  },
+  {
+    "id": "src_005",
+    "url": "https://agamerica.com/blog/farm-tariffs/",
+    "title": "How Farm Tariffs are Impacting U.S. Agricultural Trade",
+    "publisher": "agamerica.com",
+    "domain": "agamerica.com",
+    "published_at": null,
+    "query": {
+      "text": "US tariffs farming sector financial resilience",
+      "aspect": "strengths",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_004_agamerica.com_blog_farm-tariffs.md",
+    "bytes": 15794
+  },
+  {
+    "id": "src_006",
+    "url": "https://www.bakertilly.ca/insights/supply-management-in-the-age-of-trump-tariffs",
+    "title": "Supply management in the age of Trump tariffs",
+    "publisher": "www.bakertilly.ca",
+    "domain": "www.bakertilly.ca",
+    "published_at": null,
+    "query": {
+      "text": "US tariffs farming sector financial resilience",
+      "aspect": "strengths",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_005_bakertilly.ca_insights_supply-management-in-the-age-of-trump-tariffs.md",
+    "bytes": 32546
+  },
+  {
+    "id": "src_007",
+    "url": "https://farmonaut.com/canada/tariffs-canada-applied-to-agricultural-products-5-impacts",
+    "title": "Tariffs Canada Applied To Agricultural Products: 5 Impacts",
+    "publisher": "farmonaut.com",
+    "domain": "farmonaut.com",
+    "published_at": null,
+    "query": {
+      "text": "domestic farming sector tariff benefits",
+      "aspect": "strengths",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_006_farmonaut.com_canada_tariffs-canada-applied-to-agricultural-products-5-impacts.md",
+    "bytes": 38862
+  },
+  {
+    "id": "src_008",
+    "url": "https://www.landfood.ubc.ca/tariffs-and-trade-in-the-agriculture-industry/",
+    "title": "Tariffs and Trade in the Agriculture Industry",
+    "publisher": "www.landfood.ubc.ca",
+    "domain": "www.landfood.ubc.ca",
+    "published_at": null,
+    "query": {
+      "text": "domestic farming sector tariff benefits",
+      "aspect": "strengths",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_007_landfood.ubc.ca_tariffs-and-trade-in-the-agriculture-industry.md",
+    "bytes": 12172
+  },
+  {
+    "id": "src_009",
+    "url": "https://action.oeffa.com/thoughts-on-tariffs/",
+    "title": "OEFFA Farmers' Thoughts on Tariffs",
+    "publisher": "action.oeffa.com",
+    "domain": "action.oeffa.com",
+    "published_at": null,
+    "query": {
+      "text": "domestic farming sector tariff benefits",
+      "aspect": "strengths",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_008_action.oeffa.com_thoughts-on-tariffs.md",
+    "bytes": 9720
+  },
+  {
+    "id": "src_010",
+    "url": "https://nffc.net/farmers-need-trade-justice-not-weaponized-tariffs/",
+    "title": "Farmers Need Trade Justice, Not Weaponized Tariffs",
+    "publisher": "nffc.net",
+    "domain": "nffc.net",
+    "published_at": null,
+    "query": {
+      "text": "domestic farming sector tariff benefits",
+      "aspect": "strengths",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_009_nffc.net_farmers-need-trade-justice-not-weaponized-tariffs.md",
+    "bytes": 14329
+  },
+  {
+    "id": "src_011",
+    "url": "https://farmonaut.com/usa/us-tariffs-agriculture-2025-impacts-on-farmers-trade",
+    "title": "US Tariffs Agriculture: 2025 Impacts On Farmers & Trade",
+    "publisher": "farmonaut.com",
+    "domain": "farmonaut.com",
+    "published_at": null,
+    "query": {
+      "text": "domestic farming sector tariff benefits",
+      "aspect": "strengths",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_010_farmonaut.com_usa_us-tariffs-agriculture-2025-impacts-on-farmers-trade.md",
+    "bytes": 39668
+  },
+  {
+    "id": "src_012",
+    "url": "https://www.farmaid.org/blog/what-tariffs-mean-for-american-farmers/",
+    "title": "What tariffs mean for American farmers",
+    "publisher": "www.farmaid.org",
+    "domain": "www.farmaid.org",
+    "published_at": null,
+    "query": {
+      "text": "domestic farming sector tariff benefits",
+      "aspect": "strengths",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_011_farmaid.org_blog_what-tariffs-mean-for-american-farmers.md",
+    "bytes": 15721
+  },
+  {
+    "id": "src_013",
+    "url": "https://news.cornell.edu/media-relations/tip-sheets/trump-tariffs-compounding-us-agricultures-competitive-slide",
+    "title": "Trump tariffs compounding US agriculture's competitive slide",
+    "publisher": "news.cornell.edu",
+    "domain": "news.cornell.edu",
+    "published_at": null,
+    "query": {
+      "text": "US tariffs farming sector financial losses",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_012_news.cornell.edu_media-relations_tip-sheets_trump-tariffs-compounding-us-agricultures-competitive-sl.md",
+    "bytes": 3365
+  },
+  {
+    "id": "src_014",
+    "url": "https://finance.yahoo.com/news/rural-america-starting-see-huge-204434283.html",
+    "title": "With rural America starting to see huge financial losses ...",
+    "publisher": "finance.yahoo.com",
+    "domain": "finance.yahoo.com",
+    "published_at": null,
+    "query": {
+      "text": "US tariffs farming sector financial losses",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_013_finance.yahoo.com_news_rural-america-starting-see-huge-204434283.html.md",
+    "bytes": 62393
+  },
+  {
+    "id": "src_015",
+    "url": "https://www.barrons.com/articles/trump-tariffs-farmers-manufacturers-families-bailouts-a8558b32",
+    "title": "Trump Eyes Tariff Revenue to Bail out Farmers, Families ...",
+    "publisher": "www.barrons.com",
+    "domain": "www.barrons.com",
+    "published_at": null,
+    "query": {
+      "text": "US tariffs farming sector financial losses",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null
+  },
+  {
+    "id": "src_016",
+    "url": "https://www.independent.co.uk/news/world/americas/us-politics/trump-farm-bailout-china-tariffs-b2841090.html",
+    "title": "Trump to unveil farm bailout \u2013 that is needed because his ...",
+    "publisher": "www.independent.co.uk",
+    "domain": "www.independent.co.uk",
+    "published_at": null,
+    "query": {
+      "text": "US tariffs farming sector financial losses",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_015_independent.co.uk_news_world_americas_us-politics_trump-farm-bailout-china-tariffs-b2841090.html.md",
+    "bytes": 77218
+  },
+  {
+    "id": "src_017",
+    "url": "https://www.jsonline.com/story/money/business/2025/10/07/u-s-to-see-record-crop-yields-as-farmers-struggle-under-trump-tariffs/86550248007/",
+    "title": "U.S. to see record crop yields as farmers struggle ...",
+    "publisher": "www.jsonline.com",
+    "domain": "www.jsonline.com",
+    "published_at": null,
+    "query": {
+      "text": "US tariffs farming sector financial losses",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_016_jsonline.com_story_money_business_2025_10_07_u-s-to-see-record-crop-yields-as-farmers-struggle-under.md",
+    "bytes": 8218
+  },
+  {
+    "id": "src_018",
+    "url": "https://investigatemidwest.org/2025/08/25/tariff-escalations-trigger-another-decline-in-us-farm-exports-to-china/",
+    "title": "Tariff escalations trigger another decline in US farm exports ...",
+    "publisher": "investigatemidwest.org",
+    "domain": "investigatemidwest.org",
+    "published_at": null,
+    "query": {
+      "text": "farming sector export decline US tariffs",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_017_investigatemidwest.org_2025_08_25_tariff-escalations-trigger-another-decline-in-us-farm-exports-to-c.md",
+    "bytes": 31882
+  },
+  {
+    "id": "src_019",
+    "url": "https://bioengineer.org/former-leader-decline-of-us-agricultural-exports-amid-trade-conflicts-and-growing-global-competition/",
+    "title": "Former Leader: Decline of US Agricultural Exports Amid ...",
+    "publisher": "bioengineer.org",
+    "domain": "bioengineer.org",
+    "published_at": null,
+    "query": {
+      "text": "farming sector export decline US tariffs",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_018_bioengineer.org_former-leader-decline-of-us-agricultural-exports-amid-trade-conflicts-and-growing-gl.md",
+    "bytes": 20187
+  },
+  {
+    "id": "src_020",
+    "url": "https://www.reddit.com/r/changemyview/comments/1o0suog/cmv_there_is_little_to_no_evidence_that_universal/",
+    "title": "CMV: There is little to no evidence that Universal Tariffs are ...",
+    "publisher": "www.reddit.com",
+    "domain": "www.reddit.com",
+    "published_at": null,
+    "query": {
+      "text": "farming sector export decline US tariffs",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null
+  },
+  {
+    "id": "src_021",
+    "url": "https://www.ksjd.org/podcast/farm-news-views/2025-10-07/us-farmers-tariffs-trade-war-2025",
+    "title": "Tariffs, Trade Wars, and Tumbling Prices: U.S. Farmers ...",
+    "publisher": "www.ksjd.org",
+    "domain": "www.ksjd.org",
+    "published_at": null,
+    "query": {
+      "text": "farming sector export decline US tariffs",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_020_ksjd.org_podcast_farm-news-views_2025-10-07_us-farmers-tariffs-trade-war-2025.md",
+    "bytes": 8426
+  },
+  {
+    "id": "src_022",
+    "url": "http://www.ers.usda.gov/data-products/ag-and-food-statistics-charting-the-essentials/agricultural-trade",
+    "title": "Charting the Essentials - Agricultural Trade - ERS.USDA.gov",
+    "publisher": "www.ers.usda.gov",
+    "domain": "www.ers.usda.gov",
+    "published_at": null,
+    "query": {
+      "text": "farming sector export decline US tariffs",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_021_ers.usda.gov_data-products_ag-and-food-statistics-charting-the-essentials_agricultural-trade.md",
+    "bytes": 10051
+  },
+  {
+    "id": "src_023",
+    "url": "https://seekingalpha.com/news/4496088-us-farmers-are-said-to-face-strain-from-tariffs-debt-mental-health-pressures",
+    "title": "U.S. farmers are said to face strain from tariffs, debt, mental ...",
+    "publisher": "seekingalpha.com",
+    "domain": "seekingalpha.com",
+    "published_at": null,
+    "query": {
+      "text": "US agriculture tariff-related debt",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_022_seekingalpha.com_news_4496088-us-farmers-are-said-to-face-strain-from-tariffs-debt-mental-health-pre.md",
+    "bytes": 34991
+  },
+  {
+    "id": "src_024",
+    "url": "https://www.dtnpf.com/agriculture/web/ag/columns/washington-insider/article/2025/10/07/ag-groups-press-aid-raise-concerns",
+    "title": "Ag Groups Press for Aid While Some Raise Concerns ...",
+    "publisher": "www.dtnpf.com",
+    "domain": "www.dtnpf.com",
+    "published_at": null,
+    "query": {
+      "text": "US agriculture tariff-related debt",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_023_dtnpf.com_agriculture_web_ag_columns_washington-insider_article_2025_10_07_ag-groups-press-aid-raise.md",
+    "bytes": 19263
+  },
+  {
+    "id": "src_025",
+    "url": "https://ca.news.yahoo.com/punch-customers-face-farm-concerns-090357472.html",
+    "title": "'Punch our customers in the face.' Farm concerns about ...",
+    "publisher": "ca.news.yahoo.com",
+    "domain": "ca.news.yahoo.com",
+    "published_at": null,
+    "query": {
+      "text": "US agriculture tariff-related debt",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_024_ca.news.yahoo.com_punch-customers-face-farm-concerns-090357472.html.md",
+    "bytes": 21912
+  },
+  {
+    "id": "src_026",
+    "url": "https://www.usatoday.com/story/news/politics/2025/10/02/trump-tariffs-trade-troubles-2026-midterms-politics/86244797007/",
+    "title": "Trump tariffs hit 6-month mark. They're primed to shadow ...",
+    "publisher": "www.usatoday.com",
+    "domain": "www.usatoday.com",
+    "published_at": null,
+    "query": {
+      "text": "US agriculture tariff-related debt",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_025_usatoday.com_story_news_politics_2025_10_02_trump-tariffs-trade-troubles-2026-midterms-politics_8624.md",
+    "bytes": 20521
+  },
+  {
+    "id": "src_027",
+    "url": "https://www.msn.com/en-us/money/markets/trump-eyes-using-tariff-revenue-to-bail-out-farmers-manufacturers-families-it-was-meant-to-pay-down-u-s-debt/ar-AA1O2Bs9?ocid=finance-verthp-feeds",
+    "title": "Trump Eyes Using Tariff Revenue to Bail out Farmers ...",
+    "publisher": "www.msn.com",
+    "domain": "www.msn.com",
+    "published_at": null,
+    "query": {
+      "text": "US agriculture tariff-related debt",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null
+  },
+  {
+    "id": "src_028",
+    "url": "https://www.economicsobservatory.com/how-are-us-tariffs-reshaping-global-agricultural-trade",
+    "title": "How are US tariffs reshaping global agricultural trade?",
+    "publisher": "www.economicsobservatory.com",
+    "domain": "www.economicsobservatory.com",
+    "published_at": null,
+    "query": {
+      "text": "US agriculture tariff-related debt",
+      "aspect": "weaknesses",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_027_economicsobservatory.com_how-are-us-tariffs-reshaping-global-agricultural-trade.md",
+    "bytes": 12894
+  },
+  {
+    "id": "src_029",
+    "url": "https://www.nytimes.com/2025/10/07/us/politics/trump-farmers-aid-china-trade-war.html",
+    "title": "Trump to Unveil Farmer Aid as China Shuns U.S. Crops",
+    "publisher": "www.nytimes.com",
+    "domain": "www.nytimes.com",
+    "published_at": null,
+    "query": {
+      "text": "new markets US agriculture tariffs",
+      "aspect": "opportunities",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_028_nytimes.com_2025_10_07_us_politics_trump-farmers-aid-china-trade-war.html.md",
+    "bytes": 8790
+  },
+  {
+    "id": "src_030",
+    "url": "https://www.cnn.com/2025/10/05/business/farmer-bailout-trump-tariffs",
+    "title": "Trump considers massive bailout of at least $10 billion for ...",
+    "publisher": "www.cnn.com",
+    "domain": "www.cnn.com",
+    "published_at": null,
+    "query": {
+      "text": "new markets US agriculture tariffs",
+      "aspect": "opportunities",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_029_cnn.com_2025_10_05_business_farmer-bailout-trump-tariffs.md",
+    "bytes": 44096
+  },
+  {
+    "id": "src_031",
+    "url": "https://www.scmp.com/news/us/economy-trade-business/article/3328056/snubbed-china-trump-team-presses-unlikely-buyers-snap-us-soybeans",
+    "title": "Trump team presses unlikely buyers to snap up US soybeans",
+    "publisher": "www.scmp.com",
+    "domain": "www.scmp.com",
+    "published_at": null,
+    "query": {
+      "text": "new markets US agriculture tariffs",
+      "aspect": "opportunities",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_030_scmp.com_news_us_economy-trade-business_article_3328056_snubbed-china-trump-team-presses-unlikely-bu.md",
+    "bytes": 3477
+  },
+  {
+    "id": "src_032",
+    "url": "https://www.newswise.com/articles/once-dominant-u-s-agricultural-exports-falter-amid-trade-disputes-and-rising-competition",
+    "title": "Once dominant, U.S. agricultural exports falter amid trade ...",
+    "publisher": "www.newswise.com",
+    "domain": "www.newswise.com",
+    "published_at": null,
+    "query": {
+      "text": "new markets US agriculture tariffs",
+      "aspect": "opportunities",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_031_newswise.com_articles_once-dominant-u-s-agricultural-exports-falter-amid-trade-disputes-and-rising-c.md",
+    "bytes": 30293
+  },
+  {
+    "id": "src_033",
+    "url": "https://markets.financialcontent.com/wral/article/marketminute-2025-10-7-the-paradox-of-plenty-record-harvests-drown-farmers-in-economic-uncertainty",
+    "title": "Record Harvests Drown Farmers in Economic Uncertainty",
+    "publisher": "markets.financialcontent.com",
+    "domain": "markets.financialcontent.com",
+    "published_at": null,
+    "query": {
+      "text": "domestic demand growth US farming sector tariffs",
+      "aspect": "opportunities",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_032_markets.financialcontent.com_wral_article_marketminute-2025-10-7-the-paradox-of-plenty-record-harves.md",
+    "bytes": 24691
+  },
+  {
+    "id": "src_034",
+    "url": "https://get.ycharts.com/resources/blog/how-new-u-s-tariffs-could-create-winners-companies-positioned-to-benefit-from-trade-policies/",
+    "title": "Companies Poised to Benefit from New U.S. Tariffs",
+    "publisher": "get.ycharts.com",
+    "domain": "get.ycharts.com",
+    "published_at": null,
+    "query": {
+      "text": "investment opportunities US agriculture tariffs",
+      "aspect": "opportunities",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_033_get.ycharts.com_resources_blog_how-new-u-s-tariffs-could-create-winners-companies-positioned-to-bene.md",
+    "bytes": 19029
+  },
+  {
+    "id": "src_035",
+    "url": "https://fortune.com/2025/09/11/foreign-investors-arbitration-claims-tariffs-international-investment-treaties-agriculture/",
+    "title": "Foreign investors in agriculture say U.S. tariffs could wipe ...",
+    "publisher": "fortune.com",
+    "domain": "fortune.com",
+    "published_at": null,
+    "query": {
+      "text": "investment opportunities US agriculture tariffs",
+      "aspect": "opportunities",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_034_fortune.com_2025_09_11_foreign-investors-arbitration-claims-tariffs-international-investment-treatie.md",
+    "bytes": 10096
+  },
+  {
+    "id": "src_036",
+    "url": "https://www.bbc.com/news/articles/c3rvy3z3rllo",
+    "title": "Trump's farmer bailout raises fears about trade war winners ...",
+    "publisher": "www.bbc.com",
+    "domain": "www.bbc.com",
+    "published_at": null,
+    "query": {
+      "text": "investment opportunities US agriculture tariffs",
+      "aspect": "opportunities",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_035_bbc.com_news_articles_c3rvy3z3rllo.md",
+    "bytes": 19834
+  },
+  {
+    "id": "src_037",
+    "url": "https://bonnefield.com/2025/04/28/q2-2025-canadian-agriculture-assessing-our-exposure-to-potential-us-tariffs/",
+    "title": "Q2 2025 \u2013 Canadian Agriculture: Assessing our Exposure ...",
+    "publisher": "bonnefield.com",
+    "domain": "bonnefield.com",
+    "published_at": null,
+    "query": {
+      "text": "investment opportunities US agriculture tariffs",
+      "aspect": "opportunities",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_036_bonnefield.com_2025_04_28_q2-2025-canadian-agriculture-assessing-our-exposure-to-potential-us-tariff.md",
+    "bytes": 18611
+  },
+  {
+    "id": "src_038",
+    "url": "https://blog.intoglo.com/tariffs-impact-us-farmers-agriculture/",
+    "title": "How Are Tariffs Affecting US Farmers? A Deep Look at the ...",
+    "publisher": "blog.intoglo.com",
+    "domain": "blog.intoglo.com",
+    "published_at": null,
+    "query": {
+      "text": "retaliatory tariffs impact US agriculture finance",
+      "aspect": "threats",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_037_blog.intoglo.com_tariffs-impact-us-farmers-agriculture.md",
+    "bytes": 21947
+  },
+  {
+    "id": "src_039",
+    "url": "https://www.forbes.com/sites/adammillsap/2025/04/24/new-study-warns-tariffs-are-a-threat-to-us-farmers/",
+    "title": "New Study Warns Tariffs Are A Threat To U.S. Farmers",
+    "publisher": "www.forbes.com",
+    "domain": "www.forbes.com",
+    "published_at": null,
+    "query": {
+      "text": "retaliatory tariffs impact US agriculture finance",
+      "aspect": "threats",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_038_forbes.com_sites_adammillsap_2025_04_24_new-study-warns-tariffs-are-a-threat-to-us-farmers.md",
+    "bytes": 6594
+  },
+  {
+    "id": "src_040",
+    "url": "https://www.ifpri.org/blog/how-reciprocal-tariffs-harm-agricultural-trade/",
+    "title": "How 'reciprocal tariffs' harm agricultural trade",
+    "publisher": "www.ifpri.org",
+    "domain": "www.ifpri.org",
+    "published_at": null,
+    "query": {
+      "text": "retaliatory tariffs impact US agriculture finance",
+      "aspect": "threats",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null,
+    "saved_path": "ingestion/documents/web_039_ifpri.org_blog_how-reciprocal-tariffs-harm-agricultural-trade.md",
+    "bytes": 20253
+  },
+  {
+    "id": "src_041",
+    "url": "https://fortune.com/2025/09/19/trump-administration-tariff-revenue-farmer-bail-out/",
+    "title": "Trump may use tariff revenue to bail out farmers ...",
+    "publisher": "fortune.com",
+    "domain": "fortune.com",
+    "published_at": null,
+    "query": {
+      "text": "retaliatory tariffs impact US agriculture finance",
+      "aspect": "threats",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null
+  },
+  {
+    "id": "src_042",
+    "url": "https://www.congress.gov/crs-product/R48548",
+    "title": "Retaliatory Tariffs on U.S. Agriculture and USDA's ...",
+    "publisher": "www.congress.gov",
+    "domain": "www.congress.gov",
+    "published_at": null,
+    "query": {
+      "text": "retaliatory tariffs impact US agriculture finance",
+      "aspect": "threats",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null
+  },
+  {
+    "id": "src_043",
+    "url": "https://www.reuters.com/world/us/trump-bailout-trade-hit-us-farmers-expected-this-week-2025-10-06/",
+    "title": "Trump bailout for trade-hit US farmers expected this week",
+    "publisher": "www.reuters.com",
+    "domain": "www.reuters.com",
+    "published_at": null,
+    "query": {
+      "text": "global trade disruption US farming sector",
+      "aspect": "threats",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null
+  },
+  {
+    "id": "src_044",
+    "url": "https://www.nbcnews.com/business/economy/trump-trade-argentina-china-soybeans-rcna235257",
+    "title": "Trump's trade agenda has a new flashpoint: The humble ...",
+    "publisher": "www.nbcnews.com",
+    "domain": "www.nbcnews.com",
+    "published_at": null,
+    "query": {
+      "text": "global trade disruption US farming sector",
+      "aspect": "threats",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null
+  },
+  {
+    "id": "src_045",
+    "url": "https://www.ivey.uwo.ca/impact/read/2025/08/can-canada-s-farmers-weather-a-global-trade-war/",
+    "title": "Can Canada's farmers weather a global trade war?",
+    "publisher": "www.ivey.uwo.ca",
+    "domain": "www.ivey.uwo.ca",
+    "published_at": null,
+    "query": {
+      "text": "global trade disruption US farming sector",
+      "aspect": "threats",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null
+  },
+  {
+    "id": "src_046",
+    "url": "https://farmonaut.com/usa/supply-chain-disruptions-in-us-agriculture-2025-tariffs",
+    "title": "Supply Chain Disruptions In US Agriculture: 2025 Tariffs",
+    "publisher": "farmonaut.com",
+    "domain": "farmonaut.com",
+    "published_at": null,
+    "query": {
+      "text": "supply chain vulnerabilities US agriculture tariffs",
+      "aspect": "threats",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null
+  },
+  {
+    "id": "src_047",
+    "url": "https://fooletfs.com/insights/how-trumps-latest-tariffs-could-reshape-us-industries?hsLang=en",
+    "title": "How Trump's Latest Tariffs Could Reshape U.S. Industries",
+    "publisher": "fooletfs.com",
+    "domain": "fooletfs.com",
+    "published_at": null,
+    "query": {
+      "text": "supply chain vulnerabilities US agriculture tariffs",
+      "aspect": "threats",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null
+  },
+  {
+    "id": "src_048",
+    "url": "https://www.helios.sc/blog/us-tariffs-a-fresh-blow-to-the-agri-food-sectors-supply-chain",
+    "title": "U.S. Tariffs: A Fresh Blow to the Agri-Food Sector's Supply ...",
+    "publisher": "www.helios.sc",
+    "domain": "www.helios.sc",
+    "published_at": null,
+    "query": {
+      "text": "supply chain vulnerabilities US agriculture tariffs",
+      "aspect": "threats",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null
+  },
+  {
+    "id": "src_049",
+    "url": "https://www.nber.org/system/files/working_papers/w31602/w31602.pdf",
+    "title": "Supply Chain Adjustments to Tariff Shocks",
+    "publisher": "www.nber.org",
+    "domain": "www.nber.org",
+    "published_at": null,
+    "query": {
+      "text": "supply chain vulnerabilities US agriculture tariffs",
+      "aspect": "threats",
+      "pass": 1,
+      "source": "llm"
+    },
+    "hash": null
+  }
+]

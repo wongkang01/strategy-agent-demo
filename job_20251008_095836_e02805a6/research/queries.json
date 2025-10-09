@@ -1,0 +1,113 @@
+{
+  "seed_queries": [
+    {
+      "id": "q1",
+      "query": "US tariffs farming sector financial resilience",
+      "aspect": "strengths",
+      "results": 6,
+      "pass": 1
+    },
+    {
+      "id": "q2",
+      "query": "domestic farming sector tariff benefits",
+      "aspect": "strengths",
+      "results": 6,
+      "pass": 1
+    },
+    {
+      "id": "q3",
+      "query": "US tariffs farming sector financial losses",
+      "aspect": "weaknesses",
+      "results": 5,
+      "pass": 1
+    },
+    {
+      "id": "q4",
+      "query": "farming sector export decline US tariffs",
+      "aspect": "weaknesses",
+      "results": 5,
+      "pass": 1
+    },
+    {
+      "id": "q5",
+      "query": "US agriculture tariff-related debt",
+      "aspect": "weaknesses",
+      "results": 6,
+      "pass": 1
+    },
+    {
+      "id": "q6",
+      "query": "new markets US agriculture tariffs",
+      "aspect": "opportunities",
+      "results": 4,
+      "pass": 1
+    },
+    {
+      "id": "q7",
+      "query": "domestic demand growth US farming sector tariffs",
+      "aspect": "opportunities",
+      "results": 1,
+      "pass": 1
+    },
+    {
+      "id": "q8",
+      "query": "investment opportunities US agriculture tariffs",
+      "aspect": "opportunities",
+      "results": 4,
+      "pass": 1
+    },
+    {
+      "id": "q9",
+      "query": "retaliatory tariffs impact US agriculture finance",
+      "aspect": "threats",
+      "results": 5,
+      "pass": 1
+    },
+    {
+      "id": "q10",
+      "query": "global trade disruption US farming sector",
+      "aspect": "threats",
+      "results": 3,
+      "pass": 1
+    },
+    {
+      "id": "q11",
+      "query": "supply chain vulnerabilities US agriculture tariffs",
+      "aspect": "threats",
+      "results": 4,
+      "pass": 1
+    }
+  ],
+  "refined_queries": [],
+  "passes": [
+    {
+      "pass": 1,
+      "queries": 11,
+      "sources_found": 49,
+      "coverage": {
+        "strengths": 12,
+        "weaknesses": 16,
+        "opportunities": 9,
+        "threats": 12
+      }
+    }
+  ],
+  "generation_method": "llm",
+  "prompt_meta": {
+    "seed_generation": {
+      "name": "research-query-generation",
+      "label": "production",
+      "version": null,
+      "source": "langfuse"
+    },
+    "config": {
+      "include_domains": [
+        "sec.gov",
+        "imf.org"
+      ],
+      "exclude_domains": [],
+      "start_date": "2023-01-01",
+      "end_date": null
+    }
+  }
+}

@@ -1,0 +1,203 @@
+{
+  "edges": {
+    "queries_to_sources": [
+      {
+        "query_id": "q1",
+        "source_id": "src_001"
+      },
+      {
+        "query_id": "q1",
+        "source_id": "src_002"
+      },
+      {
+        "query_id": "q1",
+        "source_id": "src_003"
+      },
+      {
+        "query_id": "q1",
+        "source_id": "src_004"
+      },
+      {
+        "query_id": "q1",
+        "source_id": "src_005"
+      },
+      {
+        "query_id": "q1",
+        "source_id": "src_006"
+      },
+      {
+        "query_id": "q2",
+        "source_id": "src_007"
+      },
+      {
+        "query_id": "q2",
+        "source_id": "src_008"
+      },
+      {
+        "query_id": "q2",
+        "source_id": "src_009"
+      },
+      {
+        "query_id": "q2",
+        "source_id": "src_010"
+      },
+      {
+        "query_id": "q2",
+        "source_id": "src_011"
+      },
+      {
+        "query_id": "q2",
+        "source_id": "src_012"
+      },
+      {
+        "query_id": "q3",
+        "source_id": "src_013"
+      },
+      {
+        "query_id": "q3",
+        "source_id": "src_014"
+      },
+      {
+        "query_id": "q3",
+        "source_id": "src_015"
+      },
+      {
+        "query_id": "q3",
+        "source_id": "src_016"
+      },
+      {
+        "query_id": "q3",
+        "source_id": "src_017"
+      },
+      {
+        "query_id": "q4",
+        "source_id": "src_018"
+      },
+      {
+        "query_id": "q4",
+        "source_id": "src_019"
+      },
+      {
+        "query_id": "q4",
+        "source_id": "src_020"
+      },
+      {
+        "query_id": "q4",
+        "source_id": "src_021"
+      },
+      {
+        "query_id": "q4",
+        "source_id": "src_022"
+      },
+      {
+        "query_id": "q5",
+        "source_id": "src_023"
+      },
+      {
+        "query_id": "q5",
+        "source_id": "src_024"
+      },
+      {
+        "query_id": "q5",
+        "source_id": "src_025"
+      },
+      {
+        "query_id": "q5",
+        "source_id": "src_026"
+      },
+      {
+        "query_id": "q5",
+        "source_id": "src_027"
+      },
+      {
+        "query_id": "q5",
+        "source_id": "src_028"
+      },
+      {
+        "query_id": "q6",
+        "source_id": "src_029"
+      },
+      {
+        "query_id": "q6",
+        "source_id": "src_030"
+      },
+      {
+        "query_id": "q6",
+        "source_id": "src_031"
+      },
+      {
+        "query_id": "q6",
+        "source_id": "src_032"
+      },
+      {
+        "query_id": "q7",
+        "source_id": "src_033"
+      },
+      {
+        "query_id": "q8",
+        "source_id": "src_034"
+      },
+      {
+        "query_id": "q8",
+        "source_id": "src_035"
+      },
+      {
+        "query_id": "q8",
+        "source_id": "src_036"
+      },
+      {
+        "query_id": "q8",
+        "source_id": "src_037"
+      },
+      {
+        "query_id": "q9",
+        "source_id": "src_038"
+      },
+      {
+        "query_id": "q9",
+        "source_id": "src_039"
+      },
+      {
+        "query_id": "q9",
+        "source_id": "src_040"
+      },
+      {
+        "query_id": "q9",
+        "source_id": "src_041"
+      },
+      {
+        "query_id": "q9",
+        "source_id": "src_042"
+      },
+      {
+        "query_id": "q10",
+        "source_id": "src_043"
+      },
+      {
+        "query_id": "q10",
+        "source_id": "src_044"
+      },
+      {
+        "query_id": "q10",
+        "source_id": "src_045"
+      },
+      {
+        "query_id": "q11",
+        "source_id": "src_046"
+      },
+      {
+        "query_id": "q11",
+        "source_id": "src_047"
+      },
+      {
+        "query_id": "q11",
+        "source_id": "src_048"
+      },
+      {
+        "query_id": "q11",
+        "source_id": "src_049"
+      }
+    ],
+    "sources_to_claims": []
+  }
+}

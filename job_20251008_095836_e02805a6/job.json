@@ -1,0 +1,12 @@
+{
+  "id": "job_20251008_095836_e02805a6",
+  "prompt": "Assess implications of US tariffs on the farming sector",
+  "domain": "finance",
+  "framework": "swot",
+  "status": "in_progress",
+  "created_at": "2025-10-08 01:58:36.324862+00:00",
+  "updated_at": "2025-10-08 01:58:36.324873+00:00",
+  "schema_version": "1.0.0",
+  "metadata": {},
+  "steps": []
+}

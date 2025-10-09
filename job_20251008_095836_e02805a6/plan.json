@@ -1,0 +1,81 @@
+{
+  "schema_version": "1.0.0",
+  "nodes": [
+    {
+      "id": "plan",
+      "kind": "plan",
+      "title": "Generate framework-aligned plan",
+      "depends_on": [],
+      "metadata": {
+        "domain": "finance",
+        "framework": "swot",
+        "generated_by": "llm",
+        "planner_prompt": {
+          "name": "planner-swot",
+          "label": "production",
+          "version": null,
+          "source": "langfuse"
+        }
+      }
+    },
+    {
+      "id": "search",
+      "kind": "search",
+      "title": "Execute research queries",
+      "depends_on": [
+        "plan"
+      ],
+      "metadata": {
+        "aspects": [
+          "strengths",
+          "weaknesses",
+          "opportunities",
+          "threats"
+        ],
+        "include_domains": [
+          "sec.gov",
+          "imf.org"
+        ],
+        "exclude_domains": [],
+        "start_date": "2023-01-01",
+        "seed_generation": "llm"
+      }
+    },
+    {
+      "id": "ingest",
+      "kind": "ingest",
+      "title": "Process and chunk documents",
+      "depends_on": [
+        "search"
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "retrieve",
+      "kind": "retrieve",
+      "title": "Hybrid retrieval",
+      "depends_on": [
+        "ingest"
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "strategy",
+      "kind": "strategy",
+      "title": "Synthesize insights",
+      "depends_on": [
+        "retrieve"
+      ],
+      "metadata": {}
+    },
+    {
+      "id": "report",
+      "kind": "report",
+      "title": "Generate report",
+      "depends_on": [
+        "strategy"
+      ],
+      "metadata": {}
+    }
+  ]
+}
